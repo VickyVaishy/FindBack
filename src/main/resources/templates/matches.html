@@ -1,0 +1,317 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Possible Matches | FindBack</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f7f9f8;
+            color: #172d27;
+        }
+
+        header {
+            background: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: bold;
+            color: #087f5b;
+            text-decoration: none;
+        }
+
+        nav {
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #475569;
+            font-weight: 600;
+        }
+
+        nav a:hover {
+            color: #087f5b;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1150px;
+            margin: 40px auto;
+        }
+
+        .page-heading {
+            margin-bottom: 30px;
+        }
+
+        .page-heading h1 {
+            font-size: 32px;
+            color: #087f5b;
+            margin-bottom: 10px;
+        }
+
+        .page-heading p {
+            color: #718096;
+            line-height: 1.6;
+        }
+
+        .section-title {
+            font-size: 24px;
+            margin: 30px 0 18px;
+            color: #172d27;
+        }
+
+        .item-card {
+            background: white;
+            padding: 27px;
+            border-radius: 14px;
+            border: 1px solid #e5eee9;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+            margin-bottom: 20px;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 7px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .lost {
+            background: #fff0ed;
+            color: #dc513d;
+        }
+
+        .found {
+            background: #e4f5ed;
+            color: #087f5b;
+        }
+
+        .item-card h2 {
+            font-size: 23px;
+            margin-bottom: 15px;
+            color: #172d27;
+        }
+
+        .item-card p {
+            color: #64748b;
+            line-height: 1.8;
+            margin-bottom: 5px;
+            overflow-wrap: anywhere;
+        }
+
+        .item-card strong {
+            color: #334155;
+        }
+
+        .selected-card {
+            border-left: 5px solid #087f5b;
+        }
+
+        .match-card {
+            border-left: 5px solid #42a77e;
+        }
+
+        .empty-state {
+            background: #e4f5ed;
+            padding: 35px;
+            border-radius: 14px;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .empty-state h3 {
+            color: #087f5b;
+            margin-bottom: 10px;
+        }
+
+        .empty-state p {
+            color: #64748b;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 14px 22px;
+            background: #087f5b;
+            color: white;
+            text-decoration: none;
+            border-radius: 9px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            background: #066747;
+        }
+
+        footer {
+            background: white;
+            text-align: center;
+            padding: 25px;
+            color: #94a3b8;
+            margin-top: 50px;
+        }
+
+        @media(max-width: 600px) {
+            header {
+                flex-direction: column;
+                gap: 18px;
+            }
+
+            nav {
+                gap: 15px;
+            }
+
+            .container {
+                width: 92%;
+            }
+
+            .page-heading h1 {
+                font-size: 27px;
+            }
+
+            .item-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <a th:href="@{/}" class="logo">FindBack.</a>
+
+    <nav>
+        <a th:href="@{/items}">Browse Items</a>
+        <a th:href="@{/report}">Report Item</a>
+    </nav>
+</header>
+
+<div class="container">
+
+    <div class="page-heading">
+        <h1>Possible Matches</h1>
+        <p>
+            Items with the same category and location,
+            reported with the opposite status.
+        </p>
+    </div>
+
+    <!-- SELECTED ITEM -->
+    <h2 class="section-title">Your Selected Item</h2>
+
+    <div class="item-card selected-card">
+
+        <span th:if="${selectedItem.itemType == 'LOST'}"
+              class="status lost">LOST</span>
+
+        <span th:if="${selectedItem.itemType == 'FOUND'}"
+              class="status found">FOUND</span>
+
+        <h2 th:text="${selectedItem.itemName}">Item Name</h2>
+
+        <p>
+            <strong>Category:</strong>
+            <span th:text="${selectedItem.category}"></span>
+        </p>
+
+        <p>
+            <strong>Location:</strong>
+            <span th:text="${selectedItem.location}"></span>
+        </p>
+
+        <p>
+            <strong>Description:</strong>
+            <span th:text="${selectedItem.description}"></span>
+        </p>
+
+    </div>
+
+    <!-- MATCHING ITEMS -->
+    <h2 class="section-title">Matching Items</h2>
+
+    <div th:if="${not #lists.isEmpty(matches)}">
+
+        <div class="item-card match-card"
+             th:each="item : ${matches}">
+
+            <span th:if="${item.itemType == 'LOST'}"
+                  class="status lost">LOST</span>
+
+            <span th:if="${item.itemType == 'FOUND'}"
+                  class="status found">FOUND</span>
+
+            <h2 th:text="${item.itemName}">Matching Item</h2>
+
+            <p>
+                <strong>Category:</strong>
+                <span th:text="${item.category}"></span>
+            </p>
+
+            <p>
+                <strong>Description:</strong>
+                <span th:text="${item.description}"></span>
+            </p>
+
+            <p>
+                <strong>Location:</strong>
+                <span th:text="${item.location}"></span>
+            </p>
+
+            <p>
+                <strong>Contact:</strong>
+                <span th:text="${item.contactName}"></span>
+            </p>
+
+            <p>
+                <strong>Phone:</strong>
+                <span th:text="${item.contactNumber}"></span>
+            </p>
+
+        </div>
+
+    </div>
+
+    <div th:if="${#lists.isEmpty(matches)}"
+         class="empty-state">
+
+        <h3>No Matching Items Found!</h3>
+        <p>
+            Don't worry! New reports may appear later.
+            Check back again.
+        </p>
+
+    </div>
+
+    <a th:href="@{/items}" class="back-btn">
+        ← Back to Browse Items
+    </a>
+
+</div>
+
+<footer>
+    © 2026 FindBack - Vicky Bhai Smart Lost & Found Platform
+</footer>
+
+</body>
+</html>

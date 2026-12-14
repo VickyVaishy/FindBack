@@ -1,0 +1,245 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FindBack - Smart Lost & Found Platform</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f7f9f8;
+            color: #172d27;
+        }
+
+        header {
+            background: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: bold;
+            color: #087f5b;
+            text-decoration: none;
+        }
+
+        nav {
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #475569;
+            font-weight: 600;
+        }
+
+        nav a:hover {
+            color: #087f5b;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            background: #e4f5ed;
+            width: 92%;
+            max-width: 1400px;
+            margin: 35px auto;
+            padding: 45px 30px;
+            border-radius: 18px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 38px;
+            color: #087f5b;
+            margin-bottom: 22px;
+        }
+
+        .hero p {
+            font-size: 21px;
+            font-weight: bold;
+            line-height: 1.5;
+            color: #172d27;
+            margin-bottom: 25px;
+        }
+
+        .hero-btn {
+            display: block;
+            width: 100%;
+            background: #087f5b;
+            color: white;
+            text-decoration: none;
+            text-align: center;
+            padding: 19px;
+            border-radius: 15px;
+            font-size: 19px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .hero-btn:hover {
+            background: #066747;
+            transform: translateY(-2px);
+        }
+
+        /* FEATURES */
+        .features {
+            width: 86%;
+            max-width: 1200px;
+            margin: 60px auto;
+            text-align: center;
+        }
+
+        .features h2 {
+            font-size: 30px;
+            margin-bottom: 35px;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 35px 25px;
+            border-radius: 14px;
+            border: 1px solid #e5eee9;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+            transition: 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(8,127,91,0.10);
+        }
+
+        .feature-card h3 {
+            font-size: 21px;
+            margin-bottom: 15px;
+            color: #087f5b;
+        }
+
+        .feature-card p {
+            color: #718096;
+            line-height: 1.7;
+        }
+
+        footer {
+            background: white;
+            text-align: center;
+            padding: 25px;
+            color: #94a3b8;
+            margin-top: 50px;
+        }
+
+        @media(max-width: 700px) {
+            header {
+                flex-direction: column;
+                gap: 18px;
+            }
+
+            nav {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero {
+                padding: 35px 20px;
+            }
+
+            .hero h1 {
+                font-size: 27px;
+            }
+
+            .hero p {
+                font-size: 17px;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <a th:href="@{/}" class="logo">FindBack.</a>
+
+    <nav>
+        <a th:href="@{/items}">Browse Items</a>
+        <a th:href="@{/report}">Report Item</a>
+    </nav>
+</header>
+
+<section class="hero">
+
+    <h1>Kuch Kho Gaya? Find Karwa Denge! 😂</h1>
+
+    <p>
+        Wallet ho ya phone, tension mat le bhai.
+        Report kar aur apne samaan ko ghar wapas bula!
+    </p>
+
+    <a th:href="@{/report}" class="hero-btn">
+        Report Karo, Bhai!
+    </a>
+
+</section>
+
+<section class="features">
+
+    <h2>How FindBack Works</h2>
+
+    <div class="feature-grid">
+
+        <div class="feature-card">
+            <h3>Report an Item</h3>
+            <p>
+                Lost something or found something?
+                Submit a report with the item details.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <h3>Browse Items</h3>
+            <p>
+                Explore lost and found reports
+                submitted by other users.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <h3>Find Matches</h3>
+            <p>
+                Discover possible matches based on
+                item category and location.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<footer>
+    © 2026 FindBack - Vicky Bhai Smart Lost & Found Platform
+</footer>
+
+</body>
+</html>

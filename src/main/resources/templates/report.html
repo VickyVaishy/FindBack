@@ -1,0 +1,262 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report Item | FindBack</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f7f9f8;
+            color: #172d27;
+        }
+
+        header {
+            background: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: bold;
+            color: #087f5b;
+            text-decoration: none;
+        }
+
+        nav {
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #475569;
+            font-weight: 600;
+        }
+
+        nav a:hover {
+            color: #087f5b;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 750px;
+            margin: 45px auto;
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .heading h1 {
+            font-size: 32px;
+            color: #087f5b;
+            margin-bottom: 10px;
+        }
+
+        .heading p {
+            color: #718096;
+        }
+
+        .form-card {
+            background: white;
+            padding: 35px;
+            border-radius: 16px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.05);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 9px;
+            color: #334155;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #dce5e0;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+            background: #fff;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #087f5b;
+            box-shadow: 0 0 0 3px rgba(8,127,91,0.10);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 110px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: #087f5b;
+            color: white;
+            border: none;
+            border-radius: 9px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: #066747;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 22px;
+            color: #087f5b;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #94a3b8;
+        }
+
+        @media(max-width: 600px) {
+            header {
+                flex-direction: column;
+                gap: 18px;
+            }
+
+            nav {
+                gap: 15px;
+            }
+
+            .form-card {
+                padding: 22px;
+            }
+
+            .heading h1 {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <a th:href="@{/}" class="logo">FindBack.</a>
+
+    <nav>
+        <a th:href="@{/items}">Browse Items</a>
+        <a th:href="@{/report}">Report Item</a>
+    </nav>
+</header>
+
+<div class="container">
+
+    <div class="heading">
+        <h1>Report an Item</h1>
+        <p>Help someone find their lost belongings.</p>
+    </div>
+
+    <div class="form-card">
+
+        <form th:action="@{/report}" th:object="${item}" method="post">
+
+            <div class="form-group">
+                <label>Report Type</label>
+                <select th:field="*{itemType}" required>
+                    <option value="">Select Report Type</option>
+                    <option value="LOST">I Lost an Item</option>
+                    <option value="FOUND">I Found an Item</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Item Name</label>
+                <input type="text" th:field="*{itemName}"
+                       placeholder="Enter item name" required>
+            </div>
+
+            <div class="form-group">
+                <label>Category</label>
+                <select th:field="*{category}" required>
+                    <option value="">Select Category</option>
+                    <option value="Electronics">Electronics</option>
+                    <option value="Documents">Documents</option>
+                    <option value="Bags">Bags</option>
+                    <option value="Clothing">Clothing</option>
+                    <option value="Accessories">Accessories</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Description</label>
+                <textarea th:field="*{description}"
+                          placeholder="Describe the item..." required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Location</label>
+                <input type="text" th:field="*{location}"
+                       placeholder="Where was it lost or found?" required>
+            </div>
+
+            <div class="form-group">
+                <label>Date</label>
+                <input type="date" th:field="*{itemDate}" required>
+            </div>
+
+            <div class="form-group">
+                <label>Your Name</label>
+                <input type="text" th:field="*{contactName}"
+                       placeholder="Enter your name" required>
+            </div>
+
+            <div class="form-group">
+                <label>Contact Number</label>
+                <input type="tel" th:field="*{contactNumber}"
+                       placeholder="Enter contact number" required>
+            </div>
+
+            <button type="submit" class="submit-btn">
+                Submit Report
+            </button>
+
+        </form>
+
+        <a th:href="@{/items}" class="back-link">
+            ← Back to Browse Items
+        </a>
+
+    </div>
+
+</div>
+
+<footer>
+    © 2026 FindBack - Vicky Bhai Smart Lost & Found Platform
+</footer>
+
+</body>
+</html>

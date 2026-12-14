@@ -1,0 +1,412 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse Items | FindBack</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f7f9f8;
+            color: #172d27;
+        }
+
+        header {
+            background: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: bold;
+            color: #087f5b;
+            text-decoration: none;
+        }
+
+        nav {
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #475569;
+            font-weight: 600;
+        }
+
+        nav a:hover {
+            color: #087f5b;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1250px;
+            margin: 40px auto;
+        }
+
+        .page-heading {
+            margin-bottom: 28px;
+        }
+
+        .page-heading h1 {
+            font-size: 32px;
+            color: #087f5b;
+            margin-bottom: 10px;
+        }
+
+        .page-heading p {
+            color: #718096;
+        }
+
+        .success-message {
+            background: #e4f5ed;
+            color: #087f5b;
+            padding: 14px 18px;
+            border-radius: 9px;
+            margin-bottom: 22px;
+            font-weight: 600;
+        }
+
+        /* SEARCH AND FILTERS */
+        .search-box {
+            background: white;
+            padding: 24px;
+            border-radius: 14px;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.04);
+            margin-bottom: 30px;
+        }
+
+        .search-form {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr auto auto;
+            gap: 12px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #dce5e0;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+            background: white;
+        }
+
+        input:focus, select:focus {
+            border-color: #087f5b;
+            box-shadow: 0 0 0 3px rgba(8,127,91,0.08);
+        }
+
+        .search-btn, .clear-btn {
+            padding: 13px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .search-btn {
+            background: #087f5b;
+            color: white;
+        }
+
+        .search-btn:hover {
+            background: #066747;
+        }
+
+        .clear-btn {
+            background: #e4f5ed;
+            color: #087f5b;
+        }
+
+        .clear-btn:hover {
+            background: #d1ecdf;
+        }
+
+        /* ITEM CARDS */
+        .items-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .item-card {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            border: 1px solid #e5eee9;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.04);
+            transition: 0.3s;
+        }
+
+        .item-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 9px 24px rgba(8,127,91,0.09);
+        }
+
+        .status {
+            display: inline-block;
+            padding: 7px 13px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .lost {
+            background: #fff0ed;
+            color: #dc513d;
+        }
+
+        .found {
+            background: #e4f5ed;
+            color: #087f5b;
+        }
+
+        .item-card h2 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: #172d27;
+        }
+
+        .item-card p {
+            color: #64748b;
+            line-height: 1.7;
+            margin-bottom: 8px;
+            overflow-wrap: anywhere;
+        }
+
+        .item-card strong {
+            color: #334155;
+        }
+
+        .match-btn {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 12px 18px;
+            background: #087f5b;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .match-btn:hover {
+            background: #066747;
+        }
+
+        .empty-state {
+            background: white;
+            padding: 45px 20px;
+            text-align: center;
+            border-radius: 14px;
+            color: #718096;
+            grid-column: 1 / -1;
+        }
+
+        .empty-state h2 {
+            color: #087f5b;
+            margin-bottom: 10px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #94a3b8;
+            margin-top: 50px;
+            background: white;
+        }
+
+        @media(max-width: 900px) {
+            .search-form {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .items-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 600px) {
+            header {
+                flex-direction: column;
+                gap: 18px;
+            }
+
+            nav {
+                gap: 15px;
+            }
+
+            .search-form {
+                grid-template-columns: 1fr;
+            }
+
+            .page-heading h1 {
+                font-size: 27px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <a th:href="@{/}" class="logo">FindBack.</a>
+
+    <nav>
+        <a th:href="@{/items}">Browse Items</a>
+        <a th:href="@{/report}">Report Item</a>
+    </nav>
+</header>
+
+<div class="container">
+
+    <div class="page-heading">
+        <h1>Browse Lost & Found Items</h1>
+        <p>Explore reported items and find what you're looking for.</p>
+    </div>
+
+    <div th:if="${successMessage}"
+         class="success-message"
+         th:text="${successMessage}">
+    </div>
+
+    <!-- SEARCH AND FILTERS -->
+    <div class="search-box">
+
+        <form th:action="@{/items}" method="get" class="search-form">
+
+            <input type="text"
+                   name="search"
+                   placeholder="Search by item name..."
+                   th:value="${search}">
+
+            <select name="type">
+                <option value="">All Types</option>
+                <option value="LOST"
+                        th:selected="${selectedType == 'LOST'}">
+                    Lost
+                </option>
+                <option value="FOUND"
+                        th:selected="${selectedType == 'FOUND'}">
+                    Found
+                </option>
+            </select>
+
+            <select name="category">
+                <option value="">All Categories</option>
+                <option value="Electronics"
+                        th:selected="${selectedCategory == 'Electronics'}">
+                    Electronics
+                </option>
+                <option value="Documents"
+                        th:selected="${selectedCategory == 'Documents'}">
+                    Documents
+                </option>
+                <option value="Bags"
+                        th:selected="${selectedCategory == 'Bags'}">
+                    Bags
+                </option>
+                <option value="Clothing"
+                        th:selected="${selectedCategory == 'Clothing'}">
+                    Clothing
+                </option>
+                <option value="Accessories"
+                        th:selected="${selectedCategory == 'Accessories'}">
+                    Accessories
+                </option>
+                <option value="Other"
+                        th:selected="${selectedCategory == 'Other'}">
+                    Other
+                </option>
+            </select>
+
+            <button type="submit" class="search-btn">Search</button>
+
+            <a th:href="@{/items}" class="clear-btn">Clear</a>
+
+        </form>
+
+    </div>
+
+    <!-- REPORTED ITEMS -->
+    <div class="items-grid">
+
+        <div class="item-card" th:each="item : ${items}">
+
+            <span th:if="${item.itemType == 'LOST'}"
+                  class="status lost">LOST</span>
+
+            <span th:if="${item.itemType == 'FOUND'}"
+                  class="status found">FOUND</span>
+
+            <h2 th:text="${item.itemName}">Item Name</h2>
+
+            <p>
+                <strong>Category:</strong>
+                <span th:text="${item.category}"></span>
+            </p>
+
+            <p>
+                <strong>Description:</strong>
+                <span th:text="${item.description}"></span>
+            </p>
+
+            <p>
+                <strong>Location:</strong>
+                <span th:text="${item.location}"></span>
+            </p>
+
+            <p>
+                <strong>Date:</strong>
+                <span th:text="${item.itemDate}"></span>
+            </p>
+
+            <p>
+                <strong>Contact:</strong>
+                <span th:text="${item.contactName}"></span>
+            </p>
+
+            <p>
+                <strong>Phone:</strong>
+                <span th:text="${item.contactNumber}"></span>
+            </p>
+
+            <a th:href="@{/matches/{id}(id=${item.id})}"
+               class="match-btn">
+                View Possible Matches
+            </a>
+
+        </div>
+
+        <div class="empty-state" th:if="${#lists.isEmpty(items)}">
+            <h2>No Items Found!</h2>
+            <p>Try changing your search or filters.</p>
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+    © 2026 FindBack - Vicky Bhai Smart Lost & Found Platform
+</footer>
+
+</body>
+</html>
